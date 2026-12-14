@@ -28,6 +28,7 @@ export const LEGACY_ROUTES: Record<string, SectionId> = {
 };
 
 const CV = "/Anahi_Lozano_CV_2026.pdf";
+const VORAA_CARD_BUILDER = "https://voraa.io/portal/tarjeta/armar";
 
 const copy = {
     es: {
@@ -180,7 +181,7 @@ const copy = {
 
 export type Job = {
     company: string; role: { es: string; en: string }; period: { es: string; en: string }; place: { es: string; en: string };
-    headline: { es: string; en: string }; links: { label: string; href: string }[];
+    headline: { es: string; en: string }; links: { label: string; labelEn?: string; href: string }[];
     bullets: { es: string[]; en: string[] }; stack: string[]; current?: boolean;
 };
 
@@ -191,7 +192,10 @@ const JOBS: Job[] = [
         period: { es: "May 2026 – hoy", en: "May 2026 – now" },
         place: { es: "Aguascalientes, México", en: "Aguascalientes, Mexico" },
         headline: { es: "Construí sola una plataforma de lealtad que hoy está en producción.", en: "I single-handedly built a loyalty platform that is live in production." },
-        links: [{ label: "voraa.io", href: "https://voraa.io/restaurantes/" }],
+        links: [
+            { label: "voraa.io", href: "https://voraa.io/restaurantes/" },
+            { label: "Ver creador de tarjetas", labelEn: "View loyalty card builder", href: VORAA_CARD_BUILDER },
+        ],
         bullets: {
             es: [
                 "Construí Voraa Lealtad de punta a punta: alta autoservicio de restaurantes, registro de clientes por QR y teléfono, visitas y canje de recompensas por marca y sucursal.",
@@ -454,7 +458,7 @@ const OnePage = () => {
     const H2 = "display mt-5 text-[40px] font-bold leading-[1.05] sm:text-[60px]";
 
     const featured = [
-        { name: "Voraa Lealtad", url: "voraa.io", where: L === "es" ? "Única ingeniera · de punta a punta" : "Sole engineer · end to end", href: "https://voraa.io/restaurantes/", img: voraaCards, color: "var(--rosa)",
+        { name: "Voraa Lealtad", url: "voraa.io", where: L === "es" ? "Única ingeniera · de punta a punta" : "Sole engineer · end to end", href: VORAA_CARD_BUILDER, cta: L === "es" ? "Ver creador de tarjetas" : "View card builder", img: voraaCards, color: "var(--rosa)",
           d: L === "es" ? "Programas de lealtad para restaurantes con tarjetas en Apple y Google Wallet. Lo construí completo como única ingeniera." : "Loyalty programs for restaurants with Apple and Google Wallet cards. I built it end to end as the sole engineer.",
           tags: ["Next.js", "PostgreSQL", "PassKit", "Google Wallet"] },
         { name: "Booskha", url: "booskha.com", where: L === "es" ? "Del requerimiento a producción" : "From requirements to production", href: "https://booskha.com/home", img: booskha, color: "var(--cielo)",
@@ -672,7 +676,7 @@ const OnePage = () => {
                                                 <div className="mt-5 flex flex-wrap gap-2">
                                                     {job.links.map(l => (
                                                         <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn-sm bg-white">
-                                                            {l.label}<span className="material-symbols-outlined text-[15px]">north_east</span>
+                                                            {L === "en" ? l.labelEn ?? l.label : l.label}<span className="material-symbols-outlined text-[15px]">north_east</span>
                                                         </a>
                                                     ))}
                                                 </div>
@@ -715,7 +719,7 @@ const OnePage = () => {
                                         <p className="text-[13px] text-[var(--ink)]/60" style={PIXEL}>{p.where}</p>
                                         <div className="mt-1 flex items-center justify-between gap-3">
                                             <h3 className="display text-[30px] font-bold">{p.name}</h3>
-                                            <span className="btn btn-sm bg-[var(--mante)]">{t.visit} ↗</span>
+                                            <span className="btn btn-sm bg-[var(--mante)]">{p.cta ?? t.visit} ↗</span>
                                         </div>
                                         <p className="mt-2 text-[15.5px] font-semibold leading-relaxed text-[var(--ink)]/75">{p.d}</p>
                                         <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.map(s => <span key={s} className="tag">{s}</span>)}</div>
